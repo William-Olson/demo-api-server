@@ -1,10 +1,12 @@
 import express, { Router } from 'express';
-import type { Sequelize } from 'sequelize';
+import { Sequelize } from 'sequelize';
+import { injectable } from 'tsyringe';
 
+@injectable()
 export class HealthRoutes {
   readonly router = Router();
 
-  constructor(private db: Sequelize) {
+  constructor(private readonly db: Sequelize) {
     this.router.get('/health', this.getHealth.bind(this));
   }
 

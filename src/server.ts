@@ -1,5 +1,7 @@
+import 'reflect-metadata';
 import express from 'express';
 import { Sequelize } from 'sequelize';
+import { container } from 'tsyringe';
 import { SequelizeStorage, Umzug } from 'umzug';
 import { Example } from './models/example';
 import { HealthRoutes } from './routes/health';
@@ -26,7 +28,8 @@ class Server {
     });
     await migrator.up();
 
-    this.app.use(new HealthRoutes(this.db).router);
+    container.registerInstance(Sequelize, this.db);
+    this.app.use(container.resolve(HealthRoutes).router);
 
     this.app.listen(3000, (error) => {
       if (error) throw error;
