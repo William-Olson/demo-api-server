@@ -1,0 +1,23 @@
+#!/usr/bin/env node
+import { writeFileSync } from 'node:fs';
+
+const name = process.argv[2];
+if (!name || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) {
+  console.error('Usage: npm run migration:create -- add-example-column');
+  process.exit(1);
+}
+
+const timestamp = new Date().toISOString().replace(/\D/g, '');
+const path = `src/migrations/${timestamp}-${name}.ts`;
+writeFileSync(path, `import type { QueryInterface } from 'sequelize';
+import type { MigrationFn } from 'umzug';
+
+export const up: MigrationFn<QueryInterface> = async ({ context }) => {
+  // Apply the change.
+};
+
+export const down: MigrationFn<QueryInterface> = async ({ context }) => {
+  // Revert the change.
+};
+`, { flag: 'wx' });
+console.log(path);

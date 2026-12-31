@@ -1,0 +1,23 @@
+{
+  "name": "api-server",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "migration:create": "./scripts/create-migration",
+    "up": "docker compose up --build -d",
+    "wipe": "docker compose kill && docker compose rm -f && docker volume rm 2027-01-05-api-server_mysql-data"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mysql2": "^3.15.3",
+    "sequelize": "^6.37.8",
+    "umzug": "^3.8.3"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "typescript": "^5.9.3"
+  }
+}
